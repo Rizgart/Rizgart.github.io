@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — GridSheet: Contact Sheet PDF</title>
+  <meta name="description" content="Privacy Policy for GridSheet: Contact Sheet PDF by Rizgar Teimouri. Explains on-device photo processing, Google Mobile Ads and UMP SDK data practices, and GitHub Pages website hosting.">
+  <link rel="stylesheet" href="/gridsheet/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/gridsheet/">
+        <img class="brand-icon" src="/gridsheet/assets/app-icon.png" alt="GridSheet app icon" width="36" height="36">
+        <span>GridSheet</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/gridsheet/">Overview</a>
+        <a href="/gridsheet/support/">Support</a>
+        <a href="/gridsheet/privacy/" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="prose">
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        <strong>App:</strong> GridSheet: Contact Sheet PDF (iOS)<br>
+        <strong>Developer / Data Controller:</strong> Rizgar Teimouri<br>
+        <strong>Contact Email:</strong> <a href="mailto:nozadt15@gmail.com">nozadt15@gmail.com</a><br>
+        <strong>Last Updated:</strong> December 30, 2026
+      </p>
+
+      <div class="callout">
+        <p><strong>Plain-language summary:</strong> Your photos, filenames, custom titles, and generated PDFs are processed 100% locally on your iPhone and are never uploaded to our servers or shared with advertisers. To keep GridSheet completely free with unlimited exports, the iOS app integrates Google Mobile Ads (AdMob) and Google User Messaging Platform (UMP), which collect limited technical, diagnostic, and advertising data when online and permitted by your regional consent choices. This static website uses no cookies, analytics, or advertising scripts and is hosted on GitHub Pages.</p>
+      </div>
+
+      <h2>1. Scope &amp; Separation of Data</h2>
+      <p>This Privacy Policy explains how <strong>GridSheet: Contact Sheet PDF</strong> (“GridSheet”, “the app”) and its support website (<code>https://rizgart.github.io/gridsheet/</code>) handle information. We separate three distinct layers clearly:</p>
+      <ol>
+        <li><strong>Your Photos and PDF Documents (in-app)</strong> — handled exclusively on your iPhone with zero developer server collection.</li>
+        <li><strong>Advertising &amp; Consent SDK Data (in-app)</strong> — technical and advertising information processed by Google’s SDKs (Google Mobile Ads and Google UMP) when the app is online and regional consent requirements are satisfied.</li>
+        <li><strong>Static Website Hosting (GitHub Pages)</strong> — standard web server request logs handled by GitHub, Inc. when you visit these informational web pages.</li>
+      </ol>
+      <p>GridSheet does not require user accounts, sign-in, or cloud storage, and we do not operate a backend server that stores your personal files or user profiles.</p>
+
+      <h2>2. Local Photo Selection, Processing, PDF Generation &amp; Temporary Files</h2>
+      <ul>
+        <li><strong>Limited Photo Picker Access:</strong> GridSheet uses Apple’s system <code>PhotosPicker</code>. The app never requests full access to your Photos library and receives only the specific photos you choose to import.</li>
+        <li><strong>100% On-Device Processing &amp; Offline Support:</strong> Resizing, orientation correction, layout calculation, PDF rendering, PDF preview, sharing, saving to Files, and AirPrint printing all execute locally on your iPhone and work fully offline.</li>
+        <li><strong>Original Photos Untouched:</strong> GridSheet never modifies or deletes your original photos.</li>
+        <li><strong>EXIF Metadata Stripping:</strong> Working JPEG copies embedded into generated PDFs strip EXIF location and camera metadata before embedding.</li>
+        <li><strong>Temporary File Lifecycle:</strong> Working copies, thumbnails, and generated PDFs are stored strictly inside the app’s private iOS temporary directory (<code>tmp/PhotoContactSheet</code>). Files are deleted automatically when you remove photos, cancel an import, retire an unpinned export, or relaunch the app.</li>
+        <li><strong>Local Layout Preferences:</strong> Paper size, orientation, column count, and caption toggles are saved locally on your iPhone via iOS <code>UserDefaults</code>. Custom document titles are not saved across sessions.</li>
+        <li><strong>Zero Sharing of User Documents:</strong> Photo contents, thumbnails, filenames, document titles, EXIF metadata, and generated PDFs are <strong>never</strong> transmitted to Rizgar Teimouri, Google, or any third party—except to destinations you explicitly choose through iOS Share, Save to Files, or Print.</li>
+      </ul>
+
+      <h2>3. Advertising &amp; Consent Management (Google Mobile Ads &amp; Google UMP)</h2>
+      <p>GridSheet displays a single standard 320&times;50 pt banner advertisement on the <strong>Home</strong> and <strong>Organizer</strong> screens only. No advertisements appear during photo import, failure reports, PDF preview, Page Setup, sharing, saving, or printing, and no advertisements are ever embedded inside exported PDF documents.</p>
+      <p>Advertising and regional privacy consent are powered by two official Google SDKs:</p>
+      <ul>
+        <li><strong>Google Mobile Ads SDK for iOS (v13.13.0)</strong> — fetches and displays banner advertisements.</li>
+        <li><strong>Google User Messaging Platform (UMP) SDK for iOS (v3.1.0)</strong> — determines regional consent requirements and stores your consent preferences locally.</li>
+      </ul>
+
+      <h3>Privacy-First SDK Configuration</h3>
+      <ul>
+        <li>GridSheet requests <strong>non-personalized advertisements</strong> (<code>npa = 1</code>) and disables publisher first-party IDs, SDK coarse-location collection, and publisher personalization within the Google Mobile Ads SDK.</li>
+        <li>Ad content is restricted to General Audiences (<code>maxAdContentRating = .general</code>).</li>
+        <li>GridSheet does <strong>not</strong> request Apple App Tracking Transparency (ATT) permission and does not access your device’s Advertising Identifier (IDFA).</li>
+        <li>No advertising SDK initializes or requests an advertisement until applicable regional consent requirements have been evaluated via Google UMP.</li>
+      </ul>
+
+      <h3>Data Collected by Google’s SDKs</h3>
+      <p>Even with non-personalized ad requests and without ATT/IDFA access, Google Mobile Ads and Google UMP collect and transmit limited technical data to Google’s servers to serve banner ads, measure impressions, prevent invalid traffic/fraud, manage consent, and monitor SDK stability. Based on Google’s official iOS privacy manifests (<code>PrivacyInfo.xcprivacy</code>) and documentation, this may include:</p>
+      <ul>
+        <li><strong>Approximate Location:</strong> General region derived from your device’s IP address (used for regional consent detection, fraud prevention, and non-personalized ad serving).</li>
+        <li><strong>Device Identifiers:</strong> App-scoped or vendor-scoped technical identifiers (such as IDFV) used for frequency capping, fraud detection, and ad operations.</li>
+        <li><strong>Advertising &amp; Product Interaction Data:</strong> Basic information about banner ads shown or tapped and app launch/interaction events related to ad display and consent flows.</li>
+        <li><strong>Diagnostics:</strong> SDK crash logs, performance metrics (such as launch/load latency), and diagnostic telemetry.</li>
+      </ul>
+      <p>Because Google’s SDKs collect the categories listed above, GridSheet accurately discloses SDK data collection on the Apple App Store rather than claiming “Data Not Collected.”</p>
+      <p>For full details on how Google processes data in connection with AdMob and UMP, please review <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a> and the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+
+      <h2>4. Website Hosting &amp; Visitor Data (GitHub Pages)</h2>
+      <p>This website (<code>https://rizgart.github.io/gridsheet/</code>, including its Support and Privacy Policy pages) consists solely of static HTML, CSS, and image files. <strong>We do not use cookies, web analytics, advertising scripts, pixels, or third-party tracking technologies on this website.</strong></p>
+      <p>The website is hosted on <strong>GitHub Pages</strong>, operated by GitHub, Inc. When your browser requests a page from GitHub Pages over HTTPS, GitHub automatically collects and temporarily logs basic technical connection information—such as your IP address, requested URL, browser user-agent, referrer header, and timestamp—to deliver content securely, maintain service reliability, and protect against abuse. We do not have access to raw GitHub Pages visitor IP logs. GitHub’s handling of hosting data is governed by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub General Privacy Statement</a>.</p>
+
+      <h2>5. Support Communications</h2>
+      <p>If you email <a href="mailto:nozadt15@gmail.com">nozadt15@gmail.com</a> for support or privacy inquiries, we receive your email address and the contents of your message solely to respond to your request. We do not sell or share support emails with third parties for marketing.</p>
+
+      <h2>6. Your Privacy Rights &amp; Consent Choices (EEA, UK, Switzerland, US States &amp; Global)</h2>
+      <ul>
+        <li><strong>GDPR / EEA, UK &amp; Switzerland:</strong> Where required by European, UK, or Swiss privacy law, GridSheet presents a Google UMP consent notice before starting the advertising SDK or requesting banner ads.</li>
+        <li><strong>US State Privacy Rights (California, Virginia, Colorado, Connecticut, Utah, Texas &amp; other applicable states):</strong> Where applicable under US state privacy statutes, GridSheet surfaces Google UMP privacy options (including opt-out controls transmitted via IAB Global Privacy Platform signals).</li>
+        <li><strong>Change or Withdraw Consent Anytime:</strong> Whenever privacy options apply in your region, you can reopen your choices at any time by tapping <strong>Privacy Choices</strong> on the Home screen or opening <strong>More (&bull;&bull;&bull;) &rarr; Privacy Choices</strong> on the Organizer screen. Withdrawing consent immediately collapses and removes banners from the app.</li>
+        <li><strong>Offline Usage:</strong> All photo import, layout, preview, and PDF export features remain 100% functional when offline with zero advertising network traffic.</li>
+      </ul>
+
+      <h2>7. Data Retention &amp; Security</h2>
+      <p>We do not operate servers that store your personal photos, PDFs, or account records. Temporary files created during a contact-sheet session remain exclusively inside your iPhone’s sandboxed temporary directory and are cleared automatically on removal, cancellation, or relaunch. Data processed by Google Mobile Ads, Google UMP, and GitHub Pages is governed by Google’s and GitHub’s respective retention and security policies.</p>
+
+      <h2>8. Children’s Privacy</h2>
+      <p>GridSheet is a general-audience utility and is not directed to children under 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal information from children, and ad requests are restricted to General Audiences (<code>G</code>).</p>
+
+      <h2>9. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy if our app behavior, embedded SDKs, hosting infrastructure, or legal requirements change. Updates will be published on this page with an updated “Last Updated” date.</p>
+
+      <h2>10. Contact</h2>
+      <p>If you have questions, privacy inquiries, or requests regarding your rights under GDPR, UK GDPR, or US state privacy laws, contact:</p>
+      <p>
+        <strong>Rizgar Teimouri</strong><br>
+        Email: <a href="mailto:nozadt15@gmail.com">nozadt15@gmail.com</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Rizgar Teimouri. GridSheet: Contact Sheet PDF.</div>
+      <div class="footer-links">
+        <a href="/gridsheet/">Overview</a>
+        <a href="/gridsheet/support/">Support</a>
+        <a href="mailto:nozadt15@gmail.com">nozadt15@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
