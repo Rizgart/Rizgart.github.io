@@ -29,11 +29,11 @@
         <strong>App:</strong> GridSheet: Contact Sheet PDF (iOS)<br>
         <strong>Developer / Data Controller:</strong> Rizgar Teimouri<br>
         <strong>Contact Email:</strong> <a href="mailto:nozadt15@gmail.com">nozadt15@gmail.com</a><br>
-        <strong>Last Updated:</strong> December 30, 2026
+        <strong>Last Updated:</strong> January 2, 2027
       </p>
 
       <div class="callout">
-        <p><strong>Plain-language summary:</strong> Your photos, filenames, custom titles, and generated PDFs are processed 100% locally on your iPhone and are never uploaded to our servers or shared with advertisers. To keep GridSheet completely free with unlimited exports, the iOS app integrates Google Mobile Ads (AdMob) and Google User Messaging Platform (UMP), which collect limited technical, diagnostic, and advertising data when online and permitted by your regional consent choices. This static website uses no cookies, analytics, or advertising scripts and is hosted on GitHub Pages.</p>
+        <p><strong>Plain-language summary:</strong> Your photos, filenames, custom titles, and generated PDFs are processed 100% locally on your iPhone and are never uploaded to our servers or shared with advertisers. To keep GridSheet completely free with unlimited exports, the iOS app integrates Google Mobile Ads (AdMob), Google User Messaging Platform (UMP), and Apple App Tracking Transparency (ATT). Banner ads only load when online and permitted by both your regional UMP consent and your iOS ATT choice; if you decline, restrict, or withdraw either permission, advertisements are suppressed completely while all photo and PDF features remain 100% free and unrestricted. This static website uses no cookies, analytics, or advertising scripts and is hosted on GitHub Pages.</p>
       </div>
 
       <h2>1. Scope &amp; Separation of Data</h2>
@@ -64,23 +64,23 @@
         <li><strong>Google User Messaging Platform (UMP) SDK for iOS (v3.1.0)</strong> — determines regional consent requirements and stores your consent preferences locally.</li>
       </ul>
 
-      <h3>Privacy-First SDK Configuration</h3>
+      <h3>Privacy-First SDK Configuration &amp; App Tracking Transparency (ATT)</h3>
       <ul>
         <li>GridSheet requests <strong>non-personalized advertisements</strong> (<code>npa = 1</code>) and disables publisher first-party IDs, SDK coarse-location collection, and publisher personalization within the Google Mobile Ads SDK.</li>
         <li>Ad content is restricted to General Audiences (<code>maxAdContentRating = .general</code>).</li>
-        <li>GridSheet does <strong>not</strong> request Apple App Tracking Transparency (ATT) permission and does not access your device’s Advertising Identifier (IDFA).</li>
-        <li>No advertising SDK initializes or requests an advertisement until applicable regional consent requirements have been evaluated via Google UMP.</li>
+        <li><strong>Consent &amp; ATT Gating:</strong> No advertising SDK initializes or requests an advertisement until both applicable regional Google UMP consent and Apple <strong>App Tracking Transparency (ATT)</strong> authorization are granted.</li>
+        <li><strong>Ad Suppression When Declined or Withdrawn:</strong> If you tap <em>Ask App Not to Track</em>, if ATT is restricted on your device, or if you later turn tracking off in iOS Settings (or withdraw UMP consent via <em>Privacy Choices</em>), GridSheet does not initialize or request Google Mobile Ads and immediately collapses the banner slot. Every photo import, layout, preview, and PDF export feature remains completely free and unrestricted.</li>
       </ul>
 
       <h3>Data Collected by Google’s SDKs</h3>
-      <p>Even with non-personalized ad requests and without ATT/IDFA access, Google Mobile Ads and Google UMP collect and transmit limited technical data to Google’s servers to serve banner ads, measure impressions, prevent invalid traffic/fraud, manage consent, and monitor SDK stability. Based on Google’s official iOS privacy manifests (<code>PrivacyInfo.xcprivacy</code>) and documentation, this may include:</p>
+      <p>When online and permitted by both UMP consent and ATT authorization, Google Mobile Ads and Google UMP collect and transmit limited technical data to Google’s servers to serve banner ads, measure ad performance, prevent invalid traffic/fraud, manage consent, and monitor SDK stability. Based on Google’s official iOS privacy manifests (<code>PrivacyInfo.xcprivacy</code>) and documentation, this includes:</p>
       <ul>
-        <li><strong>Approximate Location:</strong> General region derived from your device’s IP address (used for regional consent detection, fraud prevention, and non-personalized ad serving).</li>
-        <li><strong>Device Identifiers:</strong> App-scoped or vendor-scoped technical identifiers (such as IDFV) used for frequency capping, fraud detection, and ad operations.</li>
-        <li><strong>Advertising &amp; Product Interaction Data:</strong> Basic information about banner ads shown or tapped and app launch/interaction events related to ad display and consent flows.</li>
-        <li><strong>Diagnostics:</strong> SDK crash logs, performance metrics (such as launch/load latency), and diagnostic telemetry.</li>
+        <li><strong>Approximate Location (Linked, Not Used for Tracking):</strong> General region derived from your device’s IP address (used for regional consent detection, fraud prevention, analytics, and ad serving).</li>
+        <li><strong>Device Identifiers (Linked, Used for Tracking):</strong> Advertising or device-level identifiers (such as IDFA when ATT is authorized, or app-/developer-bounded device identifiers) used by Google Mobile Ads for third-party advertising, developer advertising, ad measurement, frequency capping, fraud detection, and analytics.</li>
+        <li><strong>Advertising &amp; Product Interaction Data (Linked, Not Used for Tracking):</strong> Information about banner ads shown or tapped and app launch/interaction events related to ad display, analytics, and consent flows.</li>
+        <li><strong>Diagnostics (Not Linked, Not Used for Tracking):</strong> SDK crash logs, performance metrics (such as launch/load latency), and other diagnostic telemetry.</li>
       </ul>
-      <p>Because Google’s SDKs collect the categories listed above, GridSheet accurately discloses SDK data collection on the Apple App Store rather than claiming “Data Not Collected.”</p>
+      <p>GridSheet accurately discloses all seven Google SDK data types (including Device ID tracking) on the Apple App Store rather than claiming “Data Not Collected.”</p>
       <p>For full details on how Google processes data in connection with AdMob and UMP, please review <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a> and the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
 
       <h2>4. Website Hosting &amp; Visitor Data (GitHub Pages)</h2>
@@ -94,7 +94,7 @@
       <ul>
         <li><strong>GDPR / EEA, UK &amp; Switzerland:</strong> Where required by European, UK, or Swiss privacy law, GridSheet presents a Google UMP consent notice before starting the advertising SDK or requesting banner ads.</li>
         <li><strong>US State Privacy Rights (California, Virginia, Colorado, Connecticut, Utah, Texas &amp; other applicable states):</strong> Where applicable under US state privacy statutes, GridSheet surfaces Google UMP privacy options (including opt-out controls transmitted via IAB Global Privacy Platform signals).</li>
-        <li><strong>Change or Withdraw Consent Anytime:</strong> Whenever privacy options apply in your region, you can reopen your choices at any time by tapping <strong>Privacy Choices</strong> on the Home screen or opening <strong>More (&bull;&bull;&bull;) &rarr; Privacy Choices</strong> on the Organizer screen. Withdrawing consent immediately collapses and removes banners from the app.</li>
+        <li><strong>Change or Withdraw Consent Anytime:</strong> Whenever regional privacy options apply, you can reopen your UMP choices anytime by tapping <strong>Privacy Choices</strong> on the Home screen or opening <strong>More (&bull;&bull;&bull;) &rarr; Privacy Choices</strong> on the Organizer screen. You can also manage or revoke Apple App Tracking Transparency permission anytime in iOS <strong>Settings &rarr; Privacy &amp; Security &rarr; Tracking</strong> (or <strong>Settings &rarr; Apps &rarr; GridSheet</strong>). Withdrawing either permission immediately suppresses banners without limiting any app features.</li>
         <li><strong>Offline Usage:</strong> All photo import, layout, preview, and PDF export features remain 100% functional when offline with zero advertising network traffic.</li>
       </ul>
 
@@ -118,7 +118,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 Rizgar Teimouri. GridSheet: Contact Sheet PDF.</div>
+      <div>&copy; 2026&ndash;2027 Rizgar Teimouri. GridSheet: Contact Sheet PDF.</div>
       <div class="footer-links">
         <a href="/gridsheet/">Overview</a>
         <a href="/gridsheet/support/">Support</a>
